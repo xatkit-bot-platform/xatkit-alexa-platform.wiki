@@ -27,8 +27,11 @@ import platform "AlexaPlatform"
 
 use provider AlexaPlatform.AlexaIntentProvider
 ```
-This will create a _REST Endpoint_ in Xatkit runtime on `alexa/receiver/` environment when you will launch it in the terminal:
+This will create a _REST Endpoint_ in Xatkit runtime on `alexa/receiver/` when you will launch it in the terminal:
 ```bash
 [INFO]  18:42:05,358 - Registering com.xatkit.alexa.platform.io.AlexaIntentProvider@1672d2c4 in the XatkitServer
 [INFO]  18:42:05,358 - Starting RuntimeEventProvider AlexaIntentProvider
 ```
+### Use ReplyAction
+
+We currently have only one simple action you can perform to respond to Alexa requests, which takes as an argument a `message` string.
