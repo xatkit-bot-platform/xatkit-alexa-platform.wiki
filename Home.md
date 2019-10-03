@@ -9,9 +9,8 @@ We created for you a general Alexa skill ready to use with Xatkit, deploying it 
 
 ## Connect to Ngrok
 
-If you don't have a public domain with HTTPS certificate, Ngrok is here to help you. Follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Connect-to-Ngrok) to create a valid reachable endpoint for your skill.
+If you don't have a public domain with HTTPS certificate, [Ngrok](https://ngrok.com/) is here to help you. Follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Connect-to-Ngrok) to create a valid reachable endpoint for your skill.
 
 ## Create your Xatkit bot with Alexa Platform
 
-Adding 
-
+Adding Alexa integration 
