@@ -1,3 +1,17 @@
+# Xatkit - Alexa Platform
 Welcome to the Alexa Platform for Xatkit wiki!
 
 This platform aims to integrate **Alexa voice recognition** inside a Xatkit application, using the intent library defined in the bot to let the flow of the conversation follow its path. Deploying an Alexa skill will now be simple and fast and will be compatible with your previously developed Xatkit bots.
+
+## Deploy a Xatkit hosted Alexa Skill
+
+We created for you a general Alexa skill ready to use with Xatkit, deploying it will be as easy as possible. Follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Alexa-generic-Xatkit-Skill) to know how to do it.
+
+## Connect to Ngrok
+
+If you don't have a public domain with HTTPS certificate, Ngrok is here to help you. Follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Connect-to-Ngrok) to create a valid reachable endpoint for your skill.
+
+## Create your Xatkit bot with Alexa Platform
+
+Adding 
+
