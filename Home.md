@@ -14,7 +14,19 @@ If you don't have a public domain with HTTPS certificate, [Ngrok](https://ngrok.
 ## Create your Xatkit bot with Alexa Platform
 
 Adding **Alexa intent provider **to your Xatkit applications is really simple. If you haven't already, we strongly suggest you to follow the [main tutorial](https://github.com/xatkit-bot-platform/xatkit-runtime/wiki) so that you will get a good overview on how to handle the various aspects of the framework.
-
+> N.B.: This tutorial will use the `AlexaBasicReply` example to illustrate the intent provider and Reply action usage.
 
 In your `*.execution` file you will need to add the import for the `AlexaPlatform` with the consequent declaration of the usage of the `AlexaIntentProvider`, as shown below:
 
+```xtext
+import library "AlexaBasicReply/AlexaBasicReply-Lib.xmi" as AlexaBasicReplyLib
+import library "CoreLibrary"
+import platform "AlexaPlatform"
+
+use provider AlexaPlatform.AlexaIntentProvider
+```
+This will create a _REST Endpoint_ in Xatkit runtime on `alexa/receiver/` environment when you will launch it in the terminal:
+```bash
+[INFO]  18:42:05,358 - Registering com.xatkit.alexa.platform.io.AlexaIntentProvider@1672d2c4 in the XatkitServer
+[INFO]  18:42:05,358 - Starting RuntimeEventProvider AlexaIntentProvider
+```
