@@ -13,4 +13,4 @@ If you don't have a public domain with HTTPS certificate, [Ngrok](https://ngrok.
 
 ## Create your Xatkit bot with Alexa Platform
 
-Adding Alexa integration 
+Adding Alexa intent recognition to your Xatkit applications is really simple. If you haven't already, we strongly suggest you to follow the [main tutorial](https://github.com/xatkit-bot-platform/xatkit-runtime/wiki) so that you will have a good knowledge on how to handle the various aspects of the framework.  
