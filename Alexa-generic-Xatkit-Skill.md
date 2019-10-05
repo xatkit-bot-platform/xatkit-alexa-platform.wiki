@@ -13,5 +13,7 @@ Then, click on **Save Model** and **Build Model**. Your skill is now ready to wo
 
 If you want to ask the user for the Permissions to use its **Full Name** and store it under the `username` context value, you need to go to the **PERMISSIONS** section on the console menu and select **Full Name** under **Customer Name**.
 
-## Add the Endopoint
-To have a Skill working you need a public REST Endpoint that works over HTTPS
+## Add the Endpoint
+To have a Skill working you need a public REST Endpoint that works over HTTPS. If you have one already, you can add it to the **Endpoint** section of the console menu, under the **HTTPS** choice, on the region(s) you prefer. Remember to save and build the model.
+
+Otherwise, you can follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Connect-to-Ngrok) to know how to create your hosted endpoint using Ngrok
