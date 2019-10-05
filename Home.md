@@ -16,7 +16,7 @@ If you don't have a public domain with HTTPS certificate, [Ngrok](https://ngrok.
 ### Deploy the Alexa intent provider
 
 Adding **Alexa intent provider** to your Xatkit applications is really simple. If you haven't already, we strongly suggest you to follow the [main tutorial](https://github.com/xatkit-bot-platform/xatkit-runtime/wiki) so that you will get a good overview on how to handle the various aspects of the framework.
-> N.B.: This tutorial will use the `AlexaBasicReply` example to illustrate the intent provider and Reply action usage.
+> Note: This tutorial will use the `AlexaBasicReply` [example](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/tree/master/examples/AlexaBasicReply) to illustrate the intent provider and Reply action usage.
 
 In your `*.execution` file you will need to add the import for the `AlexaPlatform` with the consequent declaration of the usage of the `AlexaIntentProvider`, as shown below:
 
@@ -34,4 +34,9 @@ This will create a _REST Endpoint_ in Xatkit runtime on `alexa/receiver/` when y
 ```
 ### Use ReplyAction
 
-We currently have only one simple action you can perform to respond to Alexa requests, which takes as an argument a `message` string.
+We currently have only one simple action you can perform to respond to Alexa requests, which takes as an argument a `message` string. You can use it in your execution file as follows:
+```xtext
+on intent Basic do 
+	action AlexaPlatform.Reply(message: "Hi! How are you?")
+```
+Note that a Reply action should always be included inside an intent action covered by the Alexa dialog flow. Otherwise, since Alexa expects a result for each request that has been sent, the `xatkit.alexa.responseNotFoundMessage` defined in the `.properties` file will be use.
