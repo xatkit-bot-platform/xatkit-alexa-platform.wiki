@@ -17,3 +17,6 @@ If you want to ask the user for the Permissions to use its **Full Name** and sto
 To have a Skill working you need a public REST Endpoint that works over HTTPS. If you have one already, you can add it to the **Endpoint** section of the console menu, under the **HTTPS** choice, on the region(s) you prefer. Remember to save and build the model.
 
 Otherwise, you can follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Connect-to-Ngrok) to know how to create your hosted endpoint using Ngrok
+
+## Test your skill
+Head over to the **Test** section from the Alexa developer console **topbar**. If it is the first time you open that up, you will need to change the Test permission from Off to **Development**. Now you can start talking to Xatkit through this skill, using the **Alexa simulator**!
