@@ -40,3 +40,6 @@ on intent Basic do
 	action AlexaPlatform.Reply(message: "Hi! How are you?")
 ```
 Note that a Reply action should always be included inside an intent action covered by the Alexa dialog flow. Otherwise, since Alexa expects a result for each request that has been sent, the `xatkit.alexa.responseNotFoundMessage` defined in the `.properties` file will be use.
+
+# Deploy your Alexa skill
+Now that you have a working and running Xatkit environment ready to talk with Alexa, head over to [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Alexa-generic-Xatkit-Skill) to know how to create an Alexa skill compatible with your bot.
