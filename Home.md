@@ -1,45 +1,34 @@
-# Xatkit - Alexa Platform
-Welcome to the Alexa Platform for Xatkit wiki!
+Xatkit Alexa Platform
+=====
 
-This platform aims to integrate **Alexa voice recognition** inside a Xatkit application, using the intent library defined in the bot to let the flow of the conversation follow its path. Deploying an Alexa skill will now be simple and fast and will be compatible with your previously developed Xatkit bots.
+[![License Badge](https://img.shields.io/badge/license-EPL%202.0-brightgreen.svg)](https://opensource.org/licenses/EPL-2.0)
+[![Build Status](https://travis-ci.com/xatkit-bot-platform/xatkit-alexa-platform.svg?branch=master)](https://travis-ci.com/xatkit-bot-platform/xatkit-alexa-platform)
+[![Wiki Badge](https://img.shields.io/badge/doc-wiki-blue)](https://github.com/xatkit-bot-platform/xatkit-releases/wiki/Xatkit-Alexa-Platform)
 
-## Deploy a Xatkit hosted Alexa Skill
+Create an Alexa Skill server and respond to the user using the Xatkit defined intent library.
 
-We created for you a general Alexa skill ready to use with Xatkit, deploying it will be as easy as possible. Follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Alexa-generic-Xatkit-Skill) to know how to do it.
+## Providers
 
-## Connect to Ngrok
+| Provider                   | Type  | Context Parameters | Description                                                  |
+| -------------------------- | ----- | ------------------ | ------------------------------------------------------------ |
+| AlexaIntentProvider | Intent | - `alexa.request_id`: the unique identifier of the Alexa single request<br/> - `alexa.username`: the full name (*empty* if not available from permissions) of the Amazon user that sent the request<br/> - `alexa.user_id`: the Alexa unique identifier of the user that sent the request<br/> - `alexa.session_id`: the Alexa unique identifier of the ongoing and active conversation for the user<br/> - `<<sessionId>>`: A generated unique context containing all the replies per conversation. Used by the Reply action mechanism| Receive messages from Alexa requests and translates them into Xatkit-compatible intents.|
 
-If you don't have a public domain with HTTPS certificate, [Ngrok](https://ngrok.com/) is here to help you. Follow [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Connect-to-Ngrok) to create a valid reachable endpoint for your skill.
 
-## Create your Xatkit bot with Alexa Platform
+## Actions
 
-### Deploy the Alexa intent provider
+| Action  | Parameters | Return                                  | Return Type | Description                                     |
+| ------- | ---------- | --------------------------------------- | ----------- | ----------------------------------------------- |
+| Reply | - `message` (**String**): the content of the PlainText that has to be spoken by Alexa devices | `null` | Integer | Creates a session variable storing the reply message to be sent back to Alexa as a PlainText |
 
-Adding **Alexa intent provider** to your Xatkit applications is really simple. If you haven't already, we strongly suggest you to follow the [main tutorial](https://github.com/xatkit-bot-platform/xatkit-runtime/wiki) so that you will get a good overview on how to handle the various aspects of the framework.
-> Note: This tutorial will use the `AlexaBasicReply` [example](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/tree/master/examples/AlexaBasicReply) to illustrate the intent provider and Reply action usage.
+## Options
 
-In your `*.execution` file you will need to add the import for the `AlexaPlatform` with the consequent declaration of the usage of the `AlexaIntentProvider`, as shown below:
+The Alexa platform supports the following configuration options
 
-```xtext
-import library "AlexaBasicReply/AlexaBasicReply-Lib.xmi" as AlexaBasicReplyLib
-import library "CoreLibrary"
-import platform "AlexaPlatform"
+| Key                  | Values | Description                                                  | Constraint    |
+| -------------------- | ------ | ------------------------------------------------------------ | ------------- |
+| `xatkit.alexa.invocationMessage` | String | The message that Xatkit uses to respond back to the user once the Alexa skill it's launched. It is not possible to retrieve an intent from the `LaunchRequest`  | **Optional** |
+| `xatkit.alexa.responseNotFoundMessage` | String | The message that Xatkit uses to respond back to Alexa in the case something wrong happens during the processing of the request  | **Optional** |
 
-use provider AlexaPlatform.AlexaIntentProvider
-```
-This will create a _REST Endpoint_ in Xatkit runtime on `alexa/receiver/` when you will launch it in the terminal:
-```bash
-[INFO]  18:42:05,358 - Registering com.xatkit.alexa.platform.io.AlexaIntentProvider@1672d2c4 in the XatkitServer
-[INFO]  18:42:05,358 - Starting RuntimeEventProvider AlexaIntentProvider
-```
-### Use ReplyAction
+## Usage
 
-We currently have only one simple action you can perform to respond to Alexa requests, which takes as an argument a `message` string. You can use it in your execution file as follows:
-```xtext
-on intent Basic do 
-	action AlexaPlatform.Reply(message: "Hi! How are you?")
-```
-Note that a Reply action should always be included inside an intent action covered by the Alexa dialog flow. Otherwise, since Alexa expects a result for each request that has been sent, the `xatkit.alexa.responseNotFoundMessage` defined in the `.properties` file will be use.
-
-# Deploy your Alexa skill
-Now that you have a working and running Xatkit environment ready to talk with Alexa, head over to [this tutorial](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/wiki/Alexa-generic-Xatkit-Skill) to know how to create an Alexa skill compatible with your bot.
+Check [our tutorial here](https://github.com/xatkit-bot-platform/xatkit-alexa-platform/tree/master/examples/AlexaBasicReply#xatkit---alexa-platform) to know how to **deploy an Alexa skill** and connect it to **Xatkit** 
